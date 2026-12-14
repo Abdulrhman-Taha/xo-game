@@ -10,4 +10,5 @@ function handleClick(cell) {
   const index = cell.dataset.index;
   board[index] = currentPlayer;
   cell.textContent = currentPlayer;
+    currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
 }
