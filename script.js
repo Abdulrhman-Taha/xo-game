@@ -8,22 +8,33 @@ cells.forEach(cell => {
 
 let gameOver = false;
 
+const scores = { X: 0, O: 0, D: 0 };
+
+function updateScore(key) {
+  scores[key]++;
+  document.getElementById('score' + key).textContent = scores[key];
+}
+
 function handleClick(cell) {
   const index = cell.dataset.index;
   if (board[index] !== '' || gameOver) return;
   board[index] = currentPlayer;
   cell.textContent = currentPlayer;
 
-  const winLine = checkWinner();
+    const winLine = checkWinner();
   if (winLine) {
     winLine.forEach(i => cells[i].classList.add('win'));
     gameOver = true;
+    updateScore(currentPlayer);
     return;
   }
   if (!board.includes('')) {
     gameOver = true;
+    updateScore('D');
     return;
   }
+
+  
   currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
 }
     
