@@ -6,12 +6,26 @@ cells.forEach(cell => {
   cell.addEventListener('click', () => handleClick(cell));
 });
 
+let gameOver = false;
+
 function handleClick(cell) {
   const index = cell.dataset.index;
-    if (board[index] !== '') return;
+  if (board[index] !== '' || gameOver) return;
   board[index] = currentPlayer;
   cell.textContent = currentPlayer;
-    currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+
+  const winLine = checkWinner();
+  if (winLine) {
+    winLine.forEach(i => cells[i].classList.add('win'));
+    gameOver = true;
+    return;
+  }
+  if (!board.includes('')) {
+    gameOver = true;
+    return;
+  }
+  currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+}
     
    const winPatterns = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
