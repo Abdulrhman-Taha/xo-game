@@ -8,6 +8,7 @@ cells.forEach(cell => {
 
 function handleClick(cell) {
   const index = cell.dataset.index;
+    if (board[index] !== '') return;
   board[index] = currentPlayer;
   cell.textContent = currentPlayer;
     currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
