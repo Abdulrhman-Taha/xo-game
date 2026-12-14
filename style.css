@@ -28,21 +28,3 @@ body {
 .cell:hover {
   background: #e8eaff;
 }
-
-#restart {
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-@media (max-width: 400px) {
-  #board {
-    grid-template-columns: repeat(3, 80px);
-  }
-  .cell {
-    width: 80px;
-    height: 80px;
-    font-size: 36px;
-    line-height: 80px;
-  }
-}
