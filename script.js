@@ -54,3 +54,23 @@ function checkWinner() {
   }
   return null;
 }
+
+function restartGame() {
+  board = ['', '', '', '', '', '', '', '', ''];
+  currentPlayer = 'X';
+  gameOver = false;
+  cells.forEach(c => {
+    c.textContent = '';
+    c.classList.remove('win');
+  });
+}
+
+document.getElementById('restart').addEventListener('click', restartGame);
+
+document.getElementById('resetScores').addEventListener('click', () => {
+  scores.X = scores.O = scores.D = 0;
+  ['X', 'O', 'D'].forEach(k => {
+    document.getElementById('score' + k).textContent = 0;
+  });
+  restartGame();
+});
